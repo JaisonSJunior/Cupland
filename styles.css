@@ -1,0 +1,444 @@
+@font-face {
+    font-family: 'MoreSugar';
+    src: url('fonts/MoreSugar.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* RESET SIMPLES */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #FFE3D4; /* fundo base */
+    color: #743E02;
+}
+
+.site-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- TOPO ---------- */
+
+.cupland-header {
+    background-color: #743E02; /* marrom mais escuro */
+    color: #FFFFFF;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.header-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+.brand-group {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+/* logotipo – ~30% maior que antes, mantendo proporção */
+.brand-logo {
+    height: 84px;     /* aqui você aumenta/diminui o cupcake */
+    width: auto;      /* mantém proporção correta */
+    display: block;
+}
+
+/* textos da marca */
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* letreiro Cupland usando a fonte da marca */
+.brand-name,
+.logo-word {
+    font-family: 'MoreSugar', 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 3rem;
+    font-weight: normal;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    color: #FFFFFF;
+}
+
+.brand-tagline {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: #FFE3D4;
+}
+
+/* Navegação */
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 0.95rem;
+}
+
+.nav-greeting {
+    color: #FFE3D4;
+    margin-right: 10px;
+}
+
+.nav-link {
+    color: #FFE3D4;
+    text-decoration: none;
+    padding: 6px 0;
+    position: relative;
+    transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+    color: #FFFFFF;
+}
+
+.nav-link-active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    margin: 0 auto;
+    width: 60%;
+    height: 2px;
+    border-radius: 999px;
+    background-color: #FFE3D4;
+}
+
+/* botão de cadastro */
+
+.nav-btn {
+    border-radius: 999px;
+    padding: 8px 20px;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border: 1px solid #FFE3D4;
+    color: #FFE3D4;
+    background-color: transparent;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.1s ease;
+}
+
+.nav-btn:hover {
+    background-color: #FFE3D4;
+    color: #743E02;
+    transform: translateY(-1px);
+}
+
+/* cart pulse ao adicionar */
+
+.nav-cart-pulse {
+    animation: navPulse 0.6s ease;
+}
+
+@keyframes navPulse {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* ---------- FUNDO / ÁREA PRINCIPAL ---------- */
+
+.cupland-main {
+    flex: 1;
+}
+
+/* malha de fundo ocupando toda a largura, repetida sem distorção */
+.pattern-bg {
+    background-image: url("images/Fundo.png");
+    background-repeat: repeat;
+    /* mantém proporção do arquivo, só fixa a altura do “tile” */
+    background-size: auto 260px;
+    padding: 40px 0 64px;
+}
+
+/* cartão grande do catálogo */
+
+.catalog-shell {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 40px 48px 56px;
+    border-radius: 40px;
+    background: #FFE3D4;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.12);
+}
+
+/* cabeçalho do catálogo */
+
+.catalog-header {
+    margin-bottom: 32px;
+}
+
+.catalog-header h1 {
+    font-size: 2.4rem;
+    line-height: 1.2;
+    font-weight: 700;
+    color: #BF592B;
+    margin-bottom: 8px;
+}
+
+.catalog-header p {
+    font-size: 1rem;
+    color: #97603D;
+}
+
+/* ---------- GRID DE CUPCAKES ---------- */
+
+.cupcake-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+}
+
+/* cartão individual */
+
+.cupcake-card {
+    background-color: #FFFFFF;
+    border-radius: 36px;
+    padding: 28px 28px 30px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+}
+
+/* área visual */
+
+.cupcake-visual {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 22px;
+}
+
+.cupcake-icon-wrapper {
+    background-color: #FFF1BA;
+    border-radius: 28px;
+    padding: 28px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.10);
+}
+
+/* variação leve na cor de fundo do quadrado */
+.cupcake-card:nth-child(2n) .cupcake-icon-wrapper {
+    background-color: #FFD600;
+}
+
+/* imagem do cupcake – SEM encostar nas bordas */
+.cupcake-icon {
+    display: block;
+    width: 140px;       /* controla o “miolo” da imagem */
+    height: 140px;
+    object-fit: contain; /* encaixa sem distorcer nem cortar */
+    margin: 0 auto;
+}
+
+/* textos do cupcake */
+
+.cupcake-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.cupcake-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #743E02;
+    margin-bottom: 6px;
+}
+
+.cupcake-desc {
+    font-size: 0.95rem;
+    color: #97603D;
+    margin-bottom: 18px;
+}
+
+/* preço + botão sempre alinhados na mesma linha */
+
+.cupcake-footer {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.cupcake-price {
+    font-weight: 700;
+    color: #BF592B;
+    white-space: nowrap;
+}
+
+/* ---------- BOTÕES ---------- */
+
+.btn-primary {
+    border: none;
+    border-radius: 999px;
+    padding: 10px 22px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    color: #FFFFFF;
+    background: linear-gradient(135deg, #E788B8, #BF592B);
+    box-shadow: 0 10px 26px rgba(191, 89, 43, 0.45);
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 30px rgba(191, 89, 43, 0.55);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 8px 18px rgba(191, 89, 43, 0.45);
+}
+
+/* estado "adicionado" (verde) */
+
+.btn-primary-added {
+    background: linear-gradient(135deg, #46b56a, #2f8b4a);
+    box-shadow: 0 10px 26px rgba(47, 139, 74, 0.55);
+}
+
+/* ---------- TOAST ---------- */
+
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%) translateY(100%);
+    background-color: rgba(116, 62, 2, 0.96);
+    color: #FFFFFF;
+    padding: 10px 24px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.25s ease;
+    z-index: 50;
+}
+
+.toast-visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ---------- RODAPÉ ---------- */
+
+.cupland-footer {
+    background-color: #97603D;
+    color: #FFE3D4;
+    text-align: center;
+    padding: 20px 16px 26px;
+    font-size: 0.9rem;
+}
+
+.cupland-footer p + p {
+    margin-top: 4px;
+}
+
+.footer-contact {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.footer-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.footer-separator {
+    opacity: 0.6;
+}
+
+/* bolinhas com ícones de instagram / whatsapp */
+
+.footer-icon-circle {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    color: #FFFFFF;
+}
+
+.footer-icon-circle.insta {
+    background-color: #E788B8;
+}
+
+.footer-icon-circle.whats {
+    background-color: #25D366;
+}
+
+/* ---------- RESPONSIVIDADE ---------- */
+
+@media (max-width: 960px) {
+    .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .main-nav {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        row-gap: 8px;
+    }
+
+    .catalog-shell {
+        border-radius: 0;
+        padding: 28px 18px 40px;
+    }
+
+    .cupcake-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+}
+
+@media (max-width: 640px) {
+    .brand-name,
+    .logo-word {
+        font-size: 2.3rem;
+    }
+
+    .brand-logo {
+        height: 56px;
+    }
+
+    .cupcake-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cupcake-card {
+        border-radius: 28px;
+    }
+}
